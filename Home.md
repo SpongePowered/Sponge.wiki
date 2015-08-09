@@ -12,6 +12,7 @@ There are a few articles for beginners to implementing a feature/addition to Spo
 
 * ~~[Introduction to SpongeCommon - The Structure of the Common Implementation](https://github.com/SpongePowered/SpongeCommon/wiki/Introduction-to-SpongeCommon---The-Structure-of-the-Common-Implementation)~~ (not done yet)
 
+
 <hr />
 <img src="http://eq2.co.uk/minecraft/mixin/hard.png" align="right" alt="Advanced Topics" />
 ### Advanced Series
