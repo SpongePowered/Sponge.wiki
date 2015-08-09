@@ -1,7 +1,5 @@
 Welcome to the SpongeCommon documentation, this is currently a work in progress.
 
-***
-
 SpongeCommon is a "common" implementation of SpongeAPI for the two official implementations: [SpongeForge] and [SpongeVanilla]. Considering that both implementations focus mainly on vanilla Minecraft, most of the implementation code can be shared through contributing to SpongeCommon. The only restrictions are that SpongeCommon is entirely based on Minecraft Vanilla server, so using any additions from Forge require abstraction and delegating to the two implementations.
 
 <hr />
