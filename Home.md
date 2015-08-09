@@ -7,6 +7,9 @@ SpongeCommon is a "common" implementation of SpongeAPI for the two official impl
 ###Tutorial Series
 There are a few articles for beginners to implementing a feature/addition to SpongeCommon from SpongeAPI:
 * ~~[Introduction to SpongeCommon - The Structure of the Common Implementation](https://github.com/SpongePowered/SpongeCommon/wiki/Introduction-to-SpongeCommon---The-Structure-of-the-Common-Implementation)~~ (not done yet)
+* ~~[Introduction to SpongeCommon - The Power of Mixins](https://github.com/SpongePowered/SpongeCommon/wiki/Introduction-to-SpongeCommon---The-Power-of-Mixins)~~ (not done yet)
+* ~~[Introduction to SpongeCommon - The Access Transformer](https://github.com/SpongePowered/SpongeCommon/wiki/Introduction-to-SpongeCommon---The-Access-Transformer)~~ (not done yet)
+* ~~[Introduction to SpongeCommon - The Delegation to Implementations](https://github.com/SpongePowered/SpongeCommon/wiki/Introduction-to-SpongeCommon---The-Delegation-to-Implementations)~~ (not done yet)
 
 <hr />
 <img src="http://eq2.co.uk/minecraft/mixin/hard.png" align="right" alt="Advanced Topics" />
