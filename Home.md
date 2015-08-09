@@ -5,16 +5,12 @@ SpongeCommon is a "common" implementation of SpongeAPI for the two official impl
 <hr />
 <img src="http://eq2.co.uk/minecraft/mixin/easy.png" align="right" alt="Easy Topics" />
 ###Tutorial Series
-
 There are a few articles for beginners to implementing a feature/addition to SpongeCommon from SpongeAPI:
-
 * ~~[Introduction to SpongeCommon - The Structure of the Common Implementation](https://github.com/SpongePowered/SpongeCommon/wiki/Introduction-to-SpongeCommon---The-Structure-of-the-Common-Implementation)~~ (not done yet)
-
 
 <hr />
 <img src="http://eq2.co.uk/minecraft/mixin/hard.png" align="right" alt="Advanced Topics" />
 ### Advanced Series
-
 Once you understand the basics, these topics provide information on more advanced implementations. You can read the categories in any order as you see fit.
 
 * Implementing Data API
