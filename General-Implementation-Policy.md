@@ -2,6 +2,9 @@
 In the past, Sponge had no distinct structural policy beyond a couple of followed "rules" when adding new mixins/interfaces to the various projects. One of these rules, `IMixin`-style interfaces, served us well and is followed by many projects out there but leads to hard-to-maintain code when it isn't clear where things are coming  from and going to. Likewise prefixing or lack thereof in several Mixins and their injectors/redirectors/etc makes for hard to decipher logs of exactly where problems are at and, on a more alarming level, general comprehension of the codebase. After discussion and coming to terms with this, [@gabizou](https://github.com/gabizou) and [@Zidane](https://github.com/Zidane) have decided to iron this out with a policy once and for all.
 
 ## Mixins ##
+
+**Rules**
+
  - `Mixin` class names should be *prefixed* with the Mixin **target**'s name then the word `Mixin` followed by an underscore and finally the Mixin `config`'s name.
    - Only one config is exempt from this and that is mixins originating from the [`core`](https://github.com/SpongePowered/SpongeCommon/tree/stable-7/src/main/java/org/spongepowered/common/mixin/core) config in [*SpongeCommon*](https://github.com/SpongePowered/SpongeCommon/blob/6a49f1b5ae250cc0843221b653e522cfdf59e19b/src/main/resources/mixins.common.core.json#L4) as that is the baseline for the entire Sponge implementation.
       - Based on this exemption, if you are mixing into `net.minecraft.world.chunk.Chunk` from [**core**](https://github.com/SpongePowered/SpongeCommon/blob/stable-7/src/main/resources/mixins.common.core.json#L4), the mixin would be named `ChunkMixin`.
