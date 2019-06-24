@@ -42,7 +42,7 @@ Bridges bridge the gap between Minecraft classes (ex. `net.minecraft.world.chunk
     - Only one config is exempt from this and that is bridges originating from the [`core`](https://github.com/SpongePowered/SpongeCommon/tree/stable-7/src/main/java/org/spongepowered/common/mixin/core) config in [*SpongeCommon*](https://github.com/SpongePowered/SpongeCommon/blob/6a49f1b5ae250cc0843221b653e522cfdf59e19b/src/main/resources/mixins.common.core.json#L4) as that is the baseline for the entire Sponge implementation.
        - Based on this exemption, `setTransform` in `EntityBridge` from **core** would be named `bridge$setTransform`.
        - Based on this exemption, `setTransform` in `EntityBridge_Forge` from **forge** would be named `forgeBridge$setTransform`.
- - Bridges are not allowed to extend from other Bridges, even if the Bridge is effectively a subclass of another Bridge (ex. `ChunkBridge_Forge` is effectively a child of `ChunkBridge`)
+ - Bridges are not allowed to extend from other bridges, even if the bridge is effectively a subclass of another bridge (ex. `ChunkBridge_Forge` is effectively a child of `ChunkBridge`)
    - The reasoning for this is to prevent potential corner cases where a developer inadvertently performs a cast on code that will not exist on the platform currently running it.
      - For example, casting `ChunkProviderClient` to `ChunkProviderServerBridge` simply to call a method inherited from `ChunkProviderBridge`.	 
 
