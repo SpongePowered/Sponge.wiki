@@ -8,41 +8,54 @@ I'm glad you asked! It's a bit of tech that we've developed and you can read a l
 
 Well, we kinda take pride in our incredible implementation to say that we try to *implement all of our API interfaces onto Vanilla constructs*. This means that an `org.spongepowered.api.entity.Entity` object will be the same object as a `net.minecraft.entity.Entity` object! There's a bit to how we go about naming these things though, so keep reading.
 
-### Naming Mixin Classes
-All mixins are to be contained with the `org.spongepowered.common.mixin` package according to the provided format:
-`org.spongepowered.common.mixin.{grouping}.{leastPackage}.Mixin{target}_{grouping|subgroup}`
+## Sponge Implementation Policy
 
-Some definitions:
+**Preamble**
 
-Key | Definition | Example
----|---|---
-`grouping` | The group of mixins backed by what would be otherwise defined as a "common group" or "part" of the program. Mixins that are to be toggleable based on a configuration value would be part of the group that the overall configuration is targeting. | All API implementing mixins are grouped under `api`, while Optimization based mixins are grouped under `optimization`. 
-`target` | The target class name if targeting a single class to mix into, or the common interface being implemented onto the multiple targets. | If targeting `net.minecraft.entity.Entity`, the `target` is `Entity`. If implementing `DataHolder` onto multiple uncommon classes, the `target` is `DataHolder`
-`leastPackage` | The least common package based on a root where other possible mixins sharing the same common root will exist. | If all the mixins are targeting classes in the `net.minecraft` namespace, and you have a mixin targeting `net.minecraft.entity.Entity` and `net.minecraft.world.World` etc, the least common package will be `entity` for the mixin targeting `Entity`, and `world` for targeting `World`.
-`subgroup` | Used if there's multiple optional mixins based on configuration for the overall `grouping`. | If there's multiple mixins targeting `Entity` where each was performing a specific optimization in the `grouping` of `optimization`, each would be a `subgroup` of the type of optimization or change. If modifying `Entity` to optimize collisions, the `subgroup` would be `Collisions`.
+In the past, Sponge had no distinct structural policy beyond a couple of followed "rules" when adding new mixins/interfaces to the various projects. One of these rules, IMixin-style interfaces, served us well and is followed by many projects out there but leads to hard to maintain code when it isn't clear where things are coming and going. Likewise prefixing or lack there of on Mixins and their injectors/redirectors/etc makes for hard to decipher logs of exactly where problems are at and, on a more alarming level, general comprehension of the codebase. After discussion and coming to terms with this, gabizou and Zidane have decided to iron this out with a policy once and for all.
 
-An overall example with some targets:
+## **Mixins**
+Mixins "mix" Sponge logic into Minecraft (or other) classes.
 
-#### Case 1
-I want to implement some methods from `org.spongepowered.api.world.World` onto `net.minecraft.world.World`
+**Rules**
 
-##### Solution
-`org.spongepowered.common.mixin.core.world.MixinWorld_API`
+ - Mixin class names should be prefixed with the Mixin target's name then the word "Mixin" followed by an underscore and finally the Mixin config's name.
+	 - Only one config is exempt from this and that is mixins originating from the `core` config in SpongeCommon as that is the baseline for the entire Sponge implementation.
+		  - Based on this exemption, if you are mixing into `Chunk` from SpongeCommon **core**, the mixin would be `ChunkMixin`.
+		  - Based on this exemption, if you are mixing into `Chunk` from SpongeForge **forge**, the bridge would be `ChunkMixin_Forge`.
+ - For multi-target mixins, names should be prefixed with the most relevant name then the word "Mixin" followed by an underscore and finally the Mixin config's name.
+	 - Only one config is exempt from this and that is mixins originating from the **core** config in SpongeCommon as that is the baseline for the entire Sponge implementation.
+		  - Based on this exemption, if you are mixing into `Entity` and `TileEntity` to implement `DataHolder` from SpongeCommon **forge**, the mixin would be `DataHolderMixin`.
+		  - Based on this exemption, if you are mixing into `Entity` and `TileEntity` to implement `DataHolder` from SpongeForge **core**, the mixin would be `DataHolderMixin_Forge`.
+ 
+## **Bridges**
+Bridges bridge the gap between Minecraft classes (ex. `Chunk`) and the Sponge implemented code via Mixins (ex. `MixinChunk`). There are many times where we need to call methods to perform logic off of those classes and can do so via these distinct interfaces. Replaces legacy IMixin intefaces (ex. `IMixinChunk`).
 
-#### Case 2
-I want to modify some interaction to a configuration value that can change throughout the game, while implementing tracking for setBlock on `net.minecraft.world.WorldServer`
+**Rules**
 
-##### Solution
-`org.spongepowered.common.mixin.core.world.MixinWorldServer_Impl`
-Because we're using the configuration option to implement tracking as part of our implementation, it will be in the implementation grouping, combined with the other bits to implement onto `WorldServer` since it's related to the modification of `setBlock`.
+ - Bridge class names should be prefixed with the Mixin's target name then the word "Bridge" followed by an underscore and finally the Mixin config's name.
+	 - Only one config is exempt from this and that is bridges originating from the **core** config in SpongeCommon as that is the baseline for the entire Sponge implementation.
+		- Based on this exemption, if you are mixing into `Chunk` from SpongeCommon **core**, the bridge would be `ChunkBridge`.
+		- Based on this exemption, if you are mixing into `Chunk` from SpongeForge **forge**, the bridge would be `ChunkBridge_Forge`.
+ - For multi-target bridges, names should be prefixed the most relevant name then the word "Bridge" followed by an underscore and finally the Mixin config's name.
+ 	 - Only one config is exempt from this and that is bridges originating from the **core** config in SpongeCommon as that is the baseline for the entire Sponge implementation.
+		- Based on this exemption, if you are mixing into `Entity` and `TileEntity` to implement Creator tracking in SpongeCommon **core**, the bridge would be `OwnershipTrackableBridge`.
+		- Based on this exemption, if you are mixing into `Entity` and `TileEntity` to implement Creator tracking in SpongeForge **forge**, the bridge would be `OwnershipTrackableBridge_Forge`.
+ - Bridge method names should be prefixed with the Mixin config's name followed by the word "bridge" followed by an additional `$`.
+	 - Only one config is exempt from this and that is bridges originating from the **core** config in SpongeCommon as that is the baseline for the entire Sponge implementation.
+		- Based on this exemption, `setTransform` in `EntityBridge` from SpongeCommon **core** would be named `bridge$setTransform`.
+		- Based on this exemption, `setTransform` in `EntityBridge` from SpongeForge **forge** would be named `forgeBridge$setTransform`.
+ - Bridges are not allowed to extend from other Bridges, even if the Bridge is effectively a subclass of another Bridge (ex. `ChunkBridge_Forge` is effectively a child of `ChunkBridge`)
+	 - The reasoning for this is to prevent potential corner cases where a developer inadvertently performs a cast on code that will not exist on the platform currently running it.
+		- For example, casting `ChunkProviderClient` to `ChunkProviderServerBridge` simply to call a method inherited from `ChunkProviderBridge`.	 
 
-#### Case 3
-I want to `target` `net.minecraft.entity.Entity` to implement `org.spongepowered.api.entity.Entity` and add some `collision` `optimization`, with some `implementation` changes to throw events.
+## **Injections**
+Injections "inject" Sponge logic into classes at explictly defined targets.
 
-##### Solution
+**Rules**
 
-`org.spongepowered.common.mixin.api.entity.MixinEntity_API implements org.spongepowered.api.entity.Entity`
-`org.spongepowered.common.mixin.optimization.MixinEntity_Collision`
-`org.spongepowered.common.mixin.core.entity.MixinEntity_Impl`
-
+ - Injection method names should be prefixed with the Mixin config's name followed by an appropriate method name for the context.
+ 	 - Only one config is exempt from this and that is injections originating from the **core** config in SpongeCommon as that is the baseline for the entire Sponge implementation. Instead we make this **impl**.
+	   - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in SpongeCommon **core** would be named `impl$onUpdate`.
+	   - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in SpongeForge **forge** would be named `forge$onUpdate`.
 [Mixin wiki]:https://github.com/SpongePowered/Mixin/wiki
