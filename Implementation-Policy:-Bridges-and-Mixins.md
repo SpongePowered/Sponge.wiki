@@ -9,6 +9,9 @@ In the past, Sponge had no distinct structural policy beyond a couple of followe
   - [`SpongeForge`](https://github.com/SpongePowered/SpongeForge/tree/stable-7/src/main/java/org/spongepowered/mod/mixin) (`org.spongepowered.mod.mixin`).
   - [`SpongeVanilla`](https://github.com/SpongePowered/SpongeVanilla/tree/stable-7/src/main/java/org/spongepowered/server/mixin) (`org.spongepowered.server.mixin`).
 - Package trees for mixins should begin with the `Mixin` **config**`s name.
+  - [`SpongeCommon`](https://github.com/SpongePowered/SpongeCommon/tree/stable-7/src/main/java/org/spongepowered/common/mixin/core) (`org.spongepowered.common.mixin.core`).
+  - [`SpongeForge`](https://github.com/SpongePowered/SpongeForge/tree/stable-7/src/main/java/org/spongepowered/mod/mixin/core) (`org.spongepowered.mod.mixin.core`).
+  - [`SpongeVanilla`](https://github.com/SpongePowered/SpongeVanilla/tree/stable-7/src/main/java/org/spongepowered/server/mixin/core) (`org.spongepowered.server.mixin.core`).
 - Package branches should follow their target's package structure 1:1.
   - Branches starting with `net.minecraft` are exempted and should be omitted.
     - Based on this exemption, if you are mixing into `net.minecraft.world.chunk.Chunk` from [**core**](https://github.com/SpongePowered/SpongeCommon/blob/stable-7/src/main/resources/mixins.common.core.json#L4), the mixin would be located in `org.spongepowered.common.mixin.core.world.chunk`.
