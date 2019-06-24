@@ -4,6 +4,10 @@ In the past, Sponge had no distinct structural policy beyond a couple of followe
 # Packages
 
 ## Rules
+- Package root for `Mixin` config trees should be `mixin`
+  - [`SpongeCommon`](https://github.com/SpongePowered/SpongeCommon/tree/stable-7/src/main/java/org/spongepowered/common/mixin) (`org.spongepowered.common.mixin`).
+  - [`SpongeForge`](https://github.com/SpongePowered/SpongeForge/tree/stable-7/src/main/java/org/spongepowered/mod/mixin) (`org.spongepowered.mod.mixin`).
+  - [`SpongeVanilla`](https://github.com/SpongePowered/SpongeVanilla/tree/stable-7/src/main/java/org/spongepowered/server/mixin) (`org.spongepowered.server.mixin`).
 - Package trees for mixins should begin with the `Mixin` **config**`s name.
 - Package branches should follow their target's package structure 1:1.
   - Branches starting with `net.minecraft` are exempted and should be omitted.
