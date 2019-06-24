@@ -44,7 +44,7 @@ Injections "inject" Sponge logic into classes at explictly defined targets.
 ## Rules
 
 - Injection method names should be prefixed with the Mixin config's name followed by an appropriate method name for the context.
-  - Only one config is exempt from this and that is injections originating from the **core** config in SpongeCommon as that is the baseline for the entire Sponge implementation. Instead we make this **impl**.
+  - Only one config is exempt from this and that is injections originating from the [`core`](https://github.com/SpongePowered/SpongeCommon/tree/stable-7/src/main/java/org/spongepowered/common/mixin/core) config in [*SpongeCommon*](https://github.com/SpongePowered/SpongeCommon/blob/6a49f1b5ae250cc0843221b653e522cfdf59e19b/src/main/resources/mixins.common.core.json#L4) as that is the baseline for the entire Sponge implementation. Instead we make this **impl**.
     - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in **core** would be named `impl$onUpdate`.
     - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in **forge** would be named `forge$onUpdate`.
 
