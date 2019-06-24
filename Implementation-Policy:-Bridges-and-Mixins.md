@@ -28,7 +28,7 @@ Bridges bridge the gap between Minecraft classes (ex. `net.minecraft.world.chunk
  	 - Only one config is exempt from this and that is bridges originating from the **core** config in *SpongeCommon* as that is the baseline for the entire Sponge implementation.
 		- Based on this exemption, if you are mixing into `Entity` and `TileEntity` to implement Creator tracking in **core**, the bridge would be [`OwnershipTrackableBridge`](https://github.com/SpongePowered/SpongeCommon/blob/6a49f1b5ae250cc0843221b653e522cfdf59e19b/src/main/java/org/spongepowered/common/bridge/OwnershipTrackedBridge.java#L56).
 		- Based on this exemption, if you are mixing into `Entity` and `TileEntity` to implement Creator tracking in **forge**, the bridge would be `OwnershipTrackableBridge_Forge`.
- - Bridge method names should be prefixed with the Mixin config's name followed by the word `bridge` followed by an additional `$`.
+ - Bridge method names should be prefixed with the `Mixin` **config**'s name followed by the word `bridge` followed by an additional `$`.
     - Only one config is exempt from this and that is bridges originating from the **core** config in SpongeCommon as that is the baseline for the entire Sponge implementation.
        - Based on this exemption, `setTransform` in `EntityBridge` from **core** would be named `bridge$setTransform`.
        - Based on this exemption, `setTransform` in `EntityBridge_Forge` from **forge** would be named `forgeBridge$setTransform`.
