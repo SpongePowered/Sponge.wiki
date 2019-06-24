@@ -43,4 +43,4 @@ Injections "inject" Sponge logic into classes at explictly defined targets.
 - Injection method names should be prefixed with the Mixin config's name followed by an appropriate method name for the context.
   - Only one config is exempt from this and that is injections originating from the **core** config in SpongeCommon as that is the baseline for the entire Sponge implementation. Instead we make this **impl**.
     - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in **core** would be named `impl$onUpdate`.
-    - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in *forge** would be named `forge$onUpdate`.
+    - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in **forge** would be named `forge$onUpdate`.
