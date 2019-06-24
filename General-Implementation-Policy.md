@@ -1,5 +1,4 @@
-**Preamble**
-
+##Preamble##
 In the past, Sponge had no distinct structural policy beyond a couple of followed "rules" when adding new mixins/interfaces to the various projects. One of these rules, `IMixin`-style interfaces, served us well and is followed by many projects out there but leads to hard-to-maintain code when it isn't clear where things are coming  from and going to. Likewise prefixing or lack thereof in several Mixins and their injectors/redirectors/etc makes for hard to decipher logs of exactly where problems are at and, on a more alarming level, general comprehension of the codebase. After discussion and coming to terms with this, [@gabizou](https://github.com/gabizou) and [@Zidane](https://github.com/Zidane) have decided to iron this out with a policy once and for all.
 
 ## Mixins ##
