@@ -65,17 +65,21 @@ Injections "inject" Sponge logic into classes at explictly defined targets.
     - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in **core** would be named `impl$onUpdate`.
     - Based on this exemption, an injection into `onUpdate` of `Entity` in `EntityMixin` in **forge** would be named `forge$onUpdate`.
 
-# Accessors
+# Accessors and Invokers
 
  ## Definition
-Accessor mixins allow Sponge logic to access methods and fields in Minecraft classes whose visibility would not be available otherwise.
+Accessor and Invoker mixins allow Sponge logic to access fields in Minecraft classes whose visibility would not be available otherwise.
 
 ## Rules
  - `Accessor` class names should be *prefixed* with the Mixin **target**'s name then the word `Accessor` followed by `_` and finally the Mixin **config's** name.
    - Only one config is exempt from this and that is accessors originating from the [`core`](https://github.com/SpongePowered/SpongeCommon/tree/stable-7/src/main/java/org/spongepowered/common/mixin/core) config in [*SpongeCommon*](https://github.com/SpongePowered/SpongeCommon/blob/6a49f1b5ae250cc0843221b653e522cfdf59e19b/src/main/resources/mixins.common.core.json#L4) as that is the baseline for the entire Sponge implementation.
       - Based on this exemption, if you are accessing a field/method in `Entity` from [**core**](https://github.com/SpongePowered/SpongeCommon/blob/stable-7/src/main/resources/mixins.common.core.json#L4), the accessor would be named `EntityAccessor`.
       - Based on this exemption, if you are accessing a field/method in `Entity` from [**forge**](https://github.com/SpongePowered/SpongeForge/blob/75edb2e7d87ad2a535eebb2ea2bac7fddea9afc9/src/main/resources/mixins.forge.core.json#L4), the accessor would be named `EntityAccessor_Forge`.
- - Accessor method names should be prefixed with the `Mixin` **config**'s name followed by the word `accessor` followed by an additional `$` and finally the name of the field/method being targeted. In the case of a field, a `get` or `set` should prefix the target name to match the intended purpose.
+ - Accessor method names should be prefixed with the `Mixin` **config**'s name followed by the word `accessor` followed by an additional `$` and finally the name of the field being targeted. 
     - Only one config is exempt from this and that is accessors originating from the [`core`](https://github.com/SpongePowered/SpongeCommon/tree/stable-7/src/main/java/org/spongepowered/common/mixin/core) config in [*SpongeCommon*](https://github.com/SpongePowered/SpongeCommon/blob/6a49f1b5ae250cc0843221b653e522cfdf59e19b/src/main/resources/mixins.common.core.json#L4) as that is the baseline for the entire Sponge implementation.
-       - Based on this exemption, `rand` in `Entity` from **core** would be named `accessor$getRandom()`.
-       - Based on this exemption, `rand` in `Entity` from **forge** would be named `forgeAccessor$getRandom()`.
+       - Based on this exemption, `rand` in `Entity` from **core** would be named `accessor$random()`.
+       - Based on this exemption, `rand` in `Entity` from **forge** would be named `forgeAccessor$random()`.
+ - Invoker method names should be prefixed with the `Mixin` **config**'s name followed by the word `invoker` followed by an additional `$` and finally the name of the method being targeted. 
+    - Only one config is exempt from this and that is invokers originating from the [`core`](https://github.com/SpongePowered/SpongeCommon/tree/stable-7/src/main/java/org/spongepowered/common/mixin/core) config in [*SpongeCommon*](https://github.com/SpongePowered/SpongeCommon/blob/6a49f1b5ae250cc0843221b653e522cfdf59e19b/src/main/resources/mixins.common.core.json#L4) as that is the baseline for the entire Sponge implementation.
+       - Based on this exemption, `getRandom` in `Entity` from **core** would be named `accessor$getRandom()`.
+       - Based on this exemption, `getRandom` in `Entity` from **forge** would be named `forgeAccessor$getRandom()`.
