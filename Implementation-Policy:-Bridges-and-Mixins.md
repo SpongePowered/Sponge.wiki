@@ -72,7 +72,7 @@ Accessor and Invoker mixins allow Sponge logic to access fields in Minecraft cla
 
 ## Rules
  - `Accessor` class names should be *prefixed* with the Mixin **target**'s name then the word `Accessor`.
-    - Based on this rule, if you are accessing a field/method in `Entity` from [**core**](https://github.com/SpongePowered/Sponge/blob/stable-7/src/main/resources/mixins.common.core.json#L4), the accessor would be named `EntityAccessor`.
+    - Based on this rule, if you are accessing a field/method in `Entity` the accessor would be named `EntityAccessor`.
  - Accessor fields should be prefixed with the word `accessor` followed by an additional `$` and finally the name of the field being targeted.
      - Based on this rule, a getter for the `rand` field in `Entity` would be named `accessor$rand()`.
      - Based on this rule, a setter for the `rand` field in `Entity` would be named `accessor$rand(Random random)`.
