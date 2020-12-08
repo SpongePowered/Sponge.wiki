@@ -77,4 +77,4 @@ Accessor and Invoker mixins allow Sponge logic to access fields in Minecraft cla
        - Based on this exemption, a getter for the `rand` field in `Entity` would be named `accessor$rand()`.
        - Based on this exemption, a setter for the `rand` field in `Entity` would be named `accessor$rand(Random random)`.
  - Invoker method names should be prefixed with the word `invoker` followed by an additional `$` and finally the name of the method being targeted. 
-       - Based on this exemption, `getRandom` in `Entity` from **core** would be named `invoker$getRandom()`.
+       - Based on this exemption, method `getRandom` in `Entity` would be named `invoker$getRandom()`.
